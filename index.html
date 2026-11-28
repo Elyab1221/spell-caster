@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Spell Caster</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <main class="frame">
+            <canvas id="game" width="900" height="500"></canvas>
+            <section id="start" class="overlay">
+                <h1>Spell Caster</h1>
+                <p>Monsters are marching on your tower<br>Type the word above it to blast it.</p>
+                <button id="startBtn">Begin</button>
+            </section>
+            <section id="over" class="overlay hidden">
+                <h1>the tower has fallen</h1>
+                <p id="result"></p>
+                <button id="againBtn">Try again</button>
+            </section>
+        </main>
+        <script src="game.js"></script>
+    </body>
+</html>
