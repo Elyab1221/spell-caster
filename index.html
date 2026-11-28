@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta name="UTF-8">
+        <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>Spell Caster</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,15 +11,21 @@
     <body>
         <main class="frame">
             <canvas id="game" width="900" height="500"></canvas>
+            <button id="pauseBtn" class="pausebtn hidden">pause</button>
             <section id="start" class="overlay">
                 <h1>Spell Caster</h1>
-                <p>Monsters are marching on your tower<br>Type the word above each monster to blast it.</p>
+                <p>Monsters are marching on your tower<br>Type the word above each monster to blast it.<br> Esc pauses.<br>Backspace dropsyour target.</p>
                 <button id="startBtn">Begin</button>
             </section>
             <section id="over" class="overlay hidden">
                 <h1>The Tower Has Fallen</h1>
                 <p id="result"></p>
                 <button id="againBtn">Try Again</button>
+            </section>
+            <section id="pause" class="overlay hidden">
+                <h1>Paused</h1>
+                <p>Take a breath, wizard</p>
+                <button id="resumeBtn">Resume</button>
             </section>
         </main>
         <script src="game.js"></script>

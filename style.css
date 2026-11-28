@@ -58,3 +58,14 @@ button{
 }
 button:hover{background: var(--gold);}
 button:focus-visible{outline: 3px solid var(--gold);}
+.pausebtn{
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 4px 16px;
+    font-size: 1rem;
+    opacity: 0.85;
+}
+.pausebtn.hidden{display: none;}
