@@ -56,5 +56,5 @@ button{
     border-radius: 4px;
     cursor: pointer;
 }
-.button:hover{background: var(--gold);}
-button:focus-visible{outline: 3px solid var(--gold); outline: 3px;}
+button:hover{background: var(--gold);}
+button:focus-visible{outline: 3px solid var(--gold);}
