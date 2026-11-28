@@ -186,7 +186,19 @@ function drawTower(){
     ctx.fillText('🧙',TOWER_X,GROUND-150);
 }
 function drawEnemies(){
-    for(const en of enemies){
+    const order=[...enemies].sort((a,b)=>(a===target)-(b===target));
+    for(const en of order){
+        if(en===target){
+            ctx.save();
+            ctx.strokeStyle='#ffcf5c';
+            ctx.lineWidth=3;
+            ctx.shadowColor='#ffcf5c';
+            ctx.shadowBlur=14+Math.sin(Date.now()/150)*6;
+            ctx.beginPath();
+            ctx.arc(en.x,en.y-12,34,0,Math.PI*2);
+            ctx.stroke();
+            ctx.restore();
+        }
         ctx.textAlign='center';
         ctx.font='44px serif';
         ctx.fillText('👹',en.x,en.y+10);
