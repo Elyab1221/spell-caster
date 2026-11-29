@@ -11,8 +11,13 @@ const Words=[
   'draco', 'gladius', 'fortis', 'caelum', 'silva', 'tempus', 'ardens',
   'tenebris', 'sanguis', 'magicus', 'lumina', 'infernus'
 ];
+const POWERS={
+        fire:{icon:'🔥', color:'#ff7a2f',words:['jong','roku','zuko','vulcanus']},
+    ice:{icon: '❄️',color:'#7fd6ff',words:['katara','gelu','frigus','glacius']},
+    lightning:{icon:'⚡',color:'#fff27a',words:['aang','ozai','mako','azula','tonitrus']}
+}
 let state='start';
-let enemies,fireballs,particles;
+let enemies,fireballs,particles,bolts,blasts;
 let target;
 let towerHP,score,wave,kills,spawnTimer,flash,lastTime;
 let best=0;
@@ -28,6 +33,8 @@ function resetGame(){
     enemies=[];
     fireballs=[];
     particles=[];
+    bolts=[];
+    bolts=[];
     target=null;
     towerHP=5;
     score=0;
@@ -36,17 +43,23 @@ function resetGame(){
     spawnTimer=1;
     flash=0;
 }
-function pickWord(){
+function pickWord(source){
+    const base=source||Words;
     const maxLen=4+wave;
     const usedLetters=enemies.map(e=>e.word[0]);
-    const pool=Words.filter(w=>w.length<=maxLen);
-    const list=pool.length?pool:Words;
+    const pool=base.filter(w=>w.length<=maxLen);
+    const list=pool.length?pool:base;
     const fresh=list.filter(w=>!usedLetters.includes(w[0]));
     const finalPool=fresh.length?fresh:list;
     return finalPool[Math.floor(Math.random()*finalPool.length)];
 }
 function spawnEnemy(){
-    const word=pickWord();
+     let power=null;
+    if(Math.random()<0.18 && !enemies.some(e=>e.power)){
+        const names=Object.keys(POWERS);
+        power=names[Math.floor(Math.random()*names.length)];
+    }
+    const word=pickWord(power?POWERS[power].words:null);
     if(!word) return;
     enemies.push({
         x:W+40,
@@ -54,7 +67,8 @@ function spawnEnemy(){
         word:word,
         typed:0,
         speed:28+wave*6+Math.random()*14,
-        doomed:false
+        doomed:false,
+        power:power
     });
 }
 document.addEventListener('keydown',(e)=>{
@@ -111,6 +125,50 @@ function burst(x,y,color){
         });
     }
 }
+function killEnemy(en,color){
+    if(en.dead) return;
+    en.dead=true;
+    burst(en.x,en.y-30,color);
+    score+=en.word.length*10;
+    kills++;
+    if(kills%8===0) wave++;
+    if(target===en) target=null;
+}
+function makeBolt(x,y){
+    const pts=[{x:x,y:0}];
+    for(let py=40;py<y;py+=40) pts.push({x:x+(Math.random()-0.5)*40,y:py});
+    pts.push({x:x,y:y});
+    bolts.push({pts:pts,life:0.3});
+}
+function triggerPower(en){
+    if(en.power==='fire'){
+        blasts.push({x:en.x,y:en.y-12,life:0.5});
+        for(let i=0;i<3;i++) burst(en.x,en.y-30,'#ff7a2f');
+        for(const other of enemies){
+            if(other!==en && Math.hypot(other.x-en.x,other.y-en.y)<140){
+                killEnemy(other,'#ff7a2f');
+            }
+        }
+    }
+    if(en.power==='ice'){
+        for(const other of enemies){
+            if(other!==en && !other.dead){
+                other.frozen=3;
+                burst(other.x,other.y-30,'#7fd6ff');
+            }
+        }
+    }
+    if(en.power==='lightning'){
+        makeBolt(en.x,en.y-30);
+        const pool=enemies.filter(o=>o!==en && !o.dead);
+        pool.sort(()=>Math.random()-0.5);
+        const n=2+Math.floor(Math.random()*3);
+        for(const o of pool.slice(0,n)){
+            makeBolt(o.x,o.y-30);
+            killEnemy(o,'#fff27a');
+        }
+    }
+}
 function update(dt){
     spawnTimer-=dt;
     if(spawnTimer<=0){
@@ -118,6 +176,7 @@ function update(dt){
         spawnTimer=Math.max(0.8,2.8-wave*0.2);
     }
     for(const en of enemies){
+        if(en.frozen>0){en.frozen-=dt;continue;}
         if(!en.doomed) en.x-=en.speed*dt;
     }
     for(const en of enemies){
@@ -137,11 +196,8 @@ function update(dt){
         if(dist<=step){
             fb.hit=true;
             if(!fb.enemy.dead){
-                fb.enemy.dead=true;
-                burst(fb.enemy.x,fb.enemy.y-30,'#ffb347');
-                score+=fb.enemy.word.length*10;
-                kills++;
-                if(kills%8===0) wave++;
+                killEnemy(fb.enemy,'#ffb347');
+                triggerPower(fb.enemy);
             }
         }else{
             fb.x+=(dx/dist)*step;
@@ -156,6 +212,10 @@ function update(dt){
         p.life-=dt;
     }
     particles=particles.filter(p=>p.life>0);
+    for(const b of bolts) b.life-=dt;
+    bolts=bolts.filter(b=>b.life>0);
+    for(const b of blasts) b.life-=dt;
+    blasts=blasts.filter(b=>b.life>0);
     if(flash>0) flash-=dt;
     if(towerHP<=0) endGame();
 }
@@ -188,20 +248,46 @@ function drawTower(){
 function drawEnemies(){
     const order=[...enemies].sort((a,b)=>(a===target)-(b===target));
     for(const en of order){
-        if(en===target){
-            ctx.save();
-            ctx.strokeStyle='#ffcf5c';
-            ctx.lineWidth=3;
-            ctx.shadowColor='#ffcf5c';
-            ctx.shadowBlur=14+Math.sin(Date.now()/150)*6;
+                if(en===target){
+            const pulse=1+Math.sin(Date.now()/150)*0.08;
+            const r=56*pulse;
+            const glow=ctx.createRadialGradient(en.x,en.y-12,8,en.x,en.y-12,r);
+            glow.addColorStop(0,'rgba(255,207,92,0.75)');
+            glow.addColorStop(0.6,'rgba(255,207,92,0.35)');
+            glow.addColorStop(1,'rgba(255,207,92,0)');
+            ctx.fillStyle=glow;
+            ctx.beginPath();
+            ctx.arc(en.x,en.y-12,r,0,Math.PI*2);
+            ctx.fill();
+            ctx.strokeStyle='rgba(255,230,150,0.9)';
+            ctx.lineWidth=2;
             ctx.beginPath();
             ctx.arc(en.x,en.y-12,34,0,Math.PI*2);
             ctx.stroke();
-            ctx.restore();
+        }
+            if(en.power){
+            const p=POWERS[en.power];
+            ctx.globalAlpha=0.3+Math.sin(Date.now()/200)*0.12;
+            ctx.fillStyle=p.color;
+            ctx.beginPath();
+            ctx.arc(en.x,en.y-12,40,0,Math.PI*2);
+            ctx.fill();
+            ctx.globalAlpha=1;
+            ctx.strokeStyle=p.color;
+            ctx.lineWidth=3;
+            ctx.beginPath();
+            ctx.arc(en.x,en.y-12,40,0,Math.PI*2);
+            ctx.stroke();
         }
         ctx.textAlign='center';
         ctx.font='44px serif';
         ctx.fillText('👹',en.x,en.y+10);
+        if(en.frozen>0){
+            ctx.fillStyle='rgba(127,214,255,0.45)';
+            ctx.beginPath();
+            ctx.arc(en.x,en.y-12,30,0,Math.PI*2);
+            ctx.fill();
+        }
         ctx.font='22px "MedievalSharp",serif';
         const full=ctx.measureText(en.word).width;
         const left=en.x-full/2;
@@ -212,11 +298,31 @@ function drawEnemies(){
         ctx.textAlign='left';
         ctx.fillStyle='#ffcf5c';
         ctx.fillText(typedPart,left,en.y-44);
-        ctx.fillStyle=en===target?'#ffffff':'#c9c2e6';
-        ctx.fillText(en.word.slice(en.typed),left+typedW,en.y-44);
+        ctx.fillStyle=en===target?'#ffffff':(en.power?POWERS[en.power].color:'#c9c2e6');        ctx.fillText(en.word.slice(en.typed),left+typedW,en.y-44);
+        if(en.power){
+            ctx.font='20px serif';
+            ctx.fillText(POWERS[en.power].icon,left-22,en.y-44);
+        }
     }
 }
 function drawEffects(){
+    for(const b of blasts){
+        const t=1-b.life/0.5;
+        const r=140*t;
+        const g=ctx.createRadialGradient(b.x,b.y,r*0.3,b.x,b.y,r);
+        g.addColorStop(0,'rgba(255,200,80,0)');
+        g.addColorStop(0.7,'rgba(255,122,47,'+(0.55*(1-t))+')');
+        g.addColorStop(1,'rgba(255,60,20,0)');
+        ctx.fillStyle=g;
+        ctx.beginPath();
+        ctx.arc(b.x,b.y,r,0,Math.PI*2);
+        ctx.fill();
+        ctx.strokeStyle='rgba(255,160,60,'+(1-t)+')';
+        ctx.lineWidth=4;
+        ctx.beginPath();
+        ctx.arc(b.x,b.y,r,0,Math.PI*2);
+        ctx.stroke();
+    }
     for(const fb of fireballs){
         ctx.fillStyle='#ff7a2f';
         ctx.beginPath();
@@ -231,6 +337,14 @@ function drawEffects(){
         ctx.globalAlpha=Math.max(p.life/0.6,0);
         ctx.fillStyle=p.color;
         ctx.fillRect(p.x,p.y,4,4);
+    }
+    for(const b of bolts){
+        ctx.globalAlpha=Math.max(b.life/0.3,0);
+        ctx.strokeStyle='#fff27a';
+        ctx.lineWidth=4;
+        ctx.beginPath();
+        b.pts.forEach((p,i)=>{if(i) ctx.lineTo(p.x,p.y); else ctx.moveTo(p.x,p.y);});
+        ctx.stroke();
     }
     ctx.globalAlpha=1;
 }
