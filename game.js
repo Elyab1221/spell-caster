@@ -34,7 +34,7 @@ function resetGame(){
     fireballs=[];
     particles=[];
     bolts=[];
-    bolts=[];
+    blasts=[];
     target=null;
     towerHP=5;
     score=0;
