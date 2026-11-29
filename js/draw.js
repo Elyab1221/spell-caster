@@ -69,7 +69,7 @@ function drawEnemies(){
         }
         ctx.font='22px "MedievalSharp",serif';
         const full=ctx.measureText(en.word).width;
-        const left=en.x-full/2;
+        const left=en.x-full/2+(en.shake>0?Math.sin(Date.now()/20)*5:0);
         const typedPart=en.word.slice(0,en.typed);
         const typedW=ctx.measureText(typedPart).width;
         ctx.fillStyle='rgba(18,15,43,0.85)';
@@ -77,7 +77,8 @@ function drawEnemies(){
         ctx.textAlign='left';
         ctx.fillStyle='#ffcf5c';
         ctx.fillText(typedPart,left,en.y-44);
-        ctx.fillStyle=en===target?'#ffffff':(en.power?POWERS[en.power].color:'#c9c2e6');        ctx.fillText(en.word.slice(en.typed),left+typedW,en.y-44);
+        ctx.fillStyle=en.shake>0?'#ff6b6b':en===target?'#ffffff':(en.power?POWERS[en.power].color:'#c9c2e6');
+        ctx.fillText(en.word.slice(en.typed),left+typedW,en.y-44);
         if(en.power){
             ctx.font='20px serif';
             ctx.fillText(POWERS[en.power].icon,left-22,en.y-44);
@@ -128,14 +129,7 @@ function drawEffects(){
     ctx.globalAlpha=1;
 }
 function drawHUD(){
-    ctx.textAlign='left';
-    ctx.font='22px "MedievalSharp",serif';
-    ctx.fillStyle='#f1e2bd';
-    ctx.fillText('score '+score,16,32);
-    ctx.fillText('Wave '+wave,16,60);
-    ctx.textAlign='right';
-    ctx.fillText('Best '+best,W-16,32);
-    ctx.fillText('Tower '+'♥'.repeat(Math.max(towerHP,0)),W-16,60);
+    syncHud();
     if(flash>0){
         ctx.fillStyle='rgba(255,60,60,'+(flash*0.6)+')';
         ctx.fillRect(0,0,W,H);
@@ -148,4 +142,5 @@ function draw(){
     drawFruits();
     drawEffects();
     drawHUD();
+    drawBanner();
 }

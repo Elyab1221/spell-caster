@@ -64,7 +64,7 @@ document.addEventListener('keydown',(e)=>{
         target.typed++;
         checkComplete();
     }else{
-        flash=0.25;
+        flash=0.25; target.shake=0.3
     }
 });
 function resetTyping(){
@@ -106,7 +106,7 @@ function killEnemy(en,color){
     burst(en.x,en.y-30,color);
     score+=en.word.length*10;
     kills++;
-    if(kills%8===0) wave++;
+    if(kills%8===0) {wave++;showBanner('Wave '+wave);};
     if(target===en) target=null;
 }
 function makeBolt(x,y){
@@ -192,6 +192,7 @@ function update(dt){
     for(const b of blasts) b.life-=dt;
     blasts=blasts.filter(b=>b.life>0);
     updateFruits(dt);
+    updateUI(dt);
     if(flash>0) flash-=dt;
     if(towerHP<=0) endGame();
 }

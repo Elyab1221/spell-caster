@@ -17,6 +17,7 @@ function togglePause(){
 function startGame(){
     resetGame();
     state='playing';
+    showBanner('Wave 1','defend the tower');
     document.getElementById('pauseBtn').classList.remove('hidden')
     document.getElementById('start').classList.add('hidden');
     document.getElementById('over').classList.add('hidden');
