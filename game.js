@@ -72,6 +72,7 @@ function spawnEnemy(){
     });
 }
 document.addEventListener('keydown',(e)=>{
+    if(e.key==='Enter' && (state==='start' || state==='over')){startGame();return;}
     if(e.key==='Escape'){togglePause();return;}
     if(state!=='playing') return;
     if(e.key==='Backspace'){target=null; resetTyping(); return;}
