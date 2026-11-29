@@ -41,29 +41,56 @@ function updateFruits(dt){
 }
 function drawFruits(){
     for(const f of fruits){
+        const fy=f.y+Math.sin(Date.now()/220+f.x)*2;
         if(f===target){
-            const glow=ctx.createRadialGradient(f.x,f.y,6,f.x,f.y,52);
+            const glow=ctx.createRadialGradient(f.x,fy,6,f.x,fy,52);
             glow.addColorStop(0,'rgba(255,207,92,0.75)');
             glow.addColorStop(1,'rgba(255,207,92,0)');
             ctx.fillStyle=glow;
             ctx.beginPath();
-            ctx.arc(f.x,f.y,52,0,Math.PI*2);
+            ctx.arc(f.x,fy,52,0,Math.PI*2);
             ctx.fill();
         }
-        ctx.fillStyle='#d6246e';
+        ctx.save();
+        ctx.strokeStyle='#2c1824';
+        ctx.lineWidth=2;
+        ctx.fillStyle='#5eb868';
         ctx.beginPath();
-        ctx.ellipse(f.x,f.y,18,24,0,0,Math.PI*2);
+        ctx.moveTo(f.x-5,fy-20);
+        ctx.quadraticCurveTo(f.x-10,fy-32,f.x-2,fy-29);
+        ctx.quadraticCurveTo(f.x,fy-36,f.x+4,fy-28);
+        ctx.quadraticCurveTo(f.x+11,fy-31,f.x+5,fy-20);
+        ctx.closePath();
         ctx.fill();
+        ctx.stroke();
         ctx.fillStyle='#4ea65a';
         for(const side of [-1,1]){
             for(let i=-1;i<=1;i++){
                 ctx.beginPath();
-                ctx.moveTo(f.x+side*16,f.y+i*12);
-                ctx.lineTo(f.x+side*28,f.y+i*12-6);
-                ctx.lineTo(f.x+side*20,f.y+i*12+6);
+                ctx.moveTo(f.x+side*15,fy+i*10);
+                ctx.quadraticCurveTo(f.x+side*29,fy+i*10-8,f.x+side*25,fy+i*10-2);
+                ctx.quadraticCurveTo(f.x+side*22,fy+i*10+6,f.x+side*15,fy+i*10+6);
+                ctx.closePath();
                 ctx.fill();
+                ctx.stroke();
             }
         }
-        drawPlaque(f.x,f.y-32,f.word,f.typed,{border:'#d6246e',icon:null,active:f===target,shake:f.shake});
+        ctx.fillStyle='#d6246e';
+        ctx.beginPath();
+        ctx.ellipse(f.x,fy,18,23,0,0,Math.PI*2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle='rgba(255,205,230,0.4)';
+        ctx.beginPath();
+        ctx.ellipse(f.x-6,fy-7,5,10,-0.3,0,Math.PI*2);
+        ctx.fill();
+        ctx.fillStyle='#8c1244';
+        for(const [sx,sy] of [[-4,4],[6,-3],[2,9],[-7,-5],[8,6]]){
+            ctx.beginPath();
+            ctx.arc(f.x+sx,fy+sy,1.4,0,Math.PI*2);
+            ctx.fill();
+        }
+        ctx.restore();
+        drawPlaque(f.x,fy-32,f.word,f.typed,{border:'#d6246e',icon:null,active:f===target,shake:f.shake});
     }
 }

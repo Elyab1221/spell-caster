@@ -5,11 +5,14 @@ function drawBackground(){
     ctx.fillStyle=g;
     ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#f5f0f0';
+    const now=Date.now();
     for(const s of stars){
+        ctx.globalAlpha=0.55+Math.sin(now/350+s.x)*0.45;
         ctx.beginPath();
         ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
         ctx.fill();
     }
+    ctx.globalAlpha=1;
     const moon=ctx.createRadialGradient(W-130,70,10,W-130,70,70);
     moon.addColorStop(0,'rgba(255,248,214,0.35)');
     moon.addColorStop(1,'rgba(255,248,214,0)');
@@ -21,6 +24,12 @@ function drawBackground(){
     ctx.beginPath();
     ctx.arc(W-130,70,26,0,Math.PI*2);
     ctx.fill();
+    ctx.fillStyle='rgba(205,188,145,0.45)';
+    for(const [mx,my,mr] of [[W-138,63,5],[W-121,76,4],[W-126,59,2.5]]){
+        ctx.beginPath();
+        ctx.arc(mx,my,mr,0,Math.PI*2);
+        ctx.fill();
+    }
     ctx.fillStyle='#231a45';
     ctx.beginPath();
     ctx.moveTo(0,GROUND);
@@ -32,6 +41,15 @@ function drawBackground(){
     ctx.fillRect(0,GROUND,W,H-GROUND);
     ctx.fillStyle='#2f5a3c';
     ctx.fillRect(0,GROUND,W,6);
+    for(let gx=24;gx<W;gx+=46){
+        ctx.beginPath();
+        ctx.moveTo(gx,GROUND+2);
+        ctx.lineTo(gx-4,GROUND-6);
+        ctx.lineTo(gx+1,GROUND+2);
+        ctx.lineTo(gx+5,GROUND-8);
+        ctx.lineTo(gx+7,GROUND+2);
+        ctx.fill();
+    }
 }
 function drawWizard(x,y){
     ctx.fillStyle='#4b3a9e';
