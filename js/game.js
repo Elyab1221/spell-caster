@@ -81,8 +81,8 @@ function checkComplete(){
 function castSpell(enemy){
     enemy.doomed=true;
     fireballs.push({
-        x:TOWER_X+20,
-        y:GROUND-150,
+        x:TOWER_X+18,
+        y:GROUND-198,
         enemy
     });
 }

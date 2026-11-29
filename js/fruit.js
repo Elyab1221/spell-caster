@@ -64,17 +64,6 @@ function drawFruits(){
                 ctx.fill();
             }
         }
-        ctx.font='22px "MedievalSharp",serif';
-        const full=ctx.measureText(f.word).width;
-        const left=f.x-full/2+(f.shake>0?Math.sin(Date.now()/20)*5:0);
-        const typedPart=f.word.slice(0,f.typed);
-        const typedW=ctx.measureText(typedPart).width;
-        ctx.fillStyle='rgba(18,15,43,0.85)';
-        ctx.fillRect(left-6,f.y-60,full+12,28);
-        ctx.textAlign='left';
-        ctx.fillStyle='#ffcf5c';
-        ctx.fillText(typedPart,left,f.y-38);
-        ctx.fillStyle=f.shake>0?'#ff6b6b':f===target?'#ffffff':'#ff9fc9';
-        ctx.fillText(f.word.slice(f.typed),left+typedW,f.y-38);
+        drawPlaque(f.x,f.y-32,f.word,f.typed,{border:'#d6246e',icon:null,active:f===target,shake:f.shake});
     }
 }

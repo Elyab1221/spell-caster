@@ -49,3 +49,32 @@ function drawBanner(){
     }
     ctx.restore();
 }
+function drawPlaque(x,y,word,typed,o){
+    ctx.font='22px "MedievalSharp",serif';
+    const iconW=o.icon?26:0;
+    const full=ctx.measureText(word).width;
+    const w=full+iconW+16;
+    const left=x-w/2+(o.shake>0?Math.sin(Date.now()/20)*5:0);
+    const top=y-28;
+    ctx.fillStyle=o.active?'#fff6dc':'#ebe3d2';
+    ctx.fillRect(left,top,w,28);
+    ctx.strokeStyle='#3b2a1a';
+    ctx.lineWidth=2;
+    ctx.strokeRect(left,top,w,28);
+    ctx.strokeStyle=o.shake>0?'#d33':o.border;
+    ctx.lineWidth=3;
+    ctx.strokeRect(left+3,top+3,w-6,22);
+    ctx.textAlign='left';
+    let tx=left+8;
+    if(o.icon){
+        ctx.font='18px serif';
+        ctx.fillText(o.icon,tx,y-7);
+        tx+=iconW;
+        ctx.font='22px "MedievalSharp",serif';
+    }
+    const typedW=ctx.measureText(word.slice(0,typed)).width;
+    ctx.fillStyle='#b5670a';
+    ctx.fillText(word.slice(0,typed),tx,y-7);
+    ctx.fillStyle=o.shake>0?'#c62828':'#3b2a1a';
+    ctx.fillText(word.slice(typed),tx+typedW,y-7);
+}

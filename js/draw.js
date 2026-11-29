@@ -1,33 +1,7 @@
-function drawBackground(){
-    const g=ctx.createLinearGradient(0,0,0,GROUND);
-    g.addColorStop(0,'#120f2b');
-    g.addColorStop(1,'#3a2a66');
-    ctx.fillStyle=g;
-    ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='#f5f0d0';
-    for(const s of stars){
-        ctx.beginPath();
-        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-        ctx.fill();
-    }
-    ctx.fillStyle='#1f3a2a';
-    ctx.fillRect(0,GROUND,W,H-GROUND);
-}
-function drawTower(){
-    ctx.fillStyle='#6d6a7c';
-    ctx.fillRect(TOWER_X-40,GROUND-130,80,130);
-    ctx.fillStyle='#4b4860';
-    for(let i=0;i<4;i++) ctx.fillRect(TOWER_X-40+i*22,GROUND-146,14,16);
-    ctx.fillStyle='#ffcf5c';
-    ctx.fillRect(TOWER_X-8,GROUND-90,16,24);
-    ctx.font='40px serif';
-    ctx.textAlign='center';
-    ctx.fillText('🧙',TOWER_X,GROUND-150);
-}
 function drawEnemies(){
     const order=[...enemies].sort((a,b)=>(a===target)-(b===target));
     for(const en of order){
-                if(en===target){
+        if(en===target){
             const pulse=1+Math.sin(Date.now()/150)*0.08;
             const r=56*pulse;
             const glow=ctx.createRadialGradient(en.x,en.y-12,8,en.x,en.y-12,r);
@@ -44,7 +18,7 @@ function drawEnemies(){
             ctx.arc(en.x,en.y-12,34,0,Math.PI*2);
             ctx.stroke();
         }
-            if(en.power){
+        if(en.power){
             const p=POWERS[en.power];
             ctx.globalAlpha=0.3+Math.sin(Date.now()/200)*0.12;
             ctx.fillStyle=p.color;
@@ -67,22 +41,7 @@ function drawEnemies(){
             ctx.arc(en.x,en.y-12,30,0,Math.PI*2);
             ctx.fill();
         }
-        ctx.font='22px "MedievalSharp",serif';
-        const full=ctx.measureText(en.word).width;
-        const left=en.x-full/2+(en.shake>0?Math.sin(Date.now()/20)*5:0);
-        const typedPart=en.word.slice(0,en.typed);
-        const typedW=ctx.measureText(typedPart).width;
-        ctx.fillStyle='rgba(18,15,43,0.85)';
-        ctx.fillRect(left-6,en.y-66,full+12,28);
-        ctx.textAlign='left';
-        ctx.fillStyle='#ffcf5c';
-        ctx.fillText(typedPart,left,en.y-44);
-        ctx.fillStyle=en.shake>0?'#ff6b6b':en===target?'#ffffff':(en.power?POWERS[en.power].color:'#c9c2e6');
-        ctx.fillText(en.word.slice(en.typed),left+typedW,en.y-44);
-        if(en.power){
-            ctx.font='20px serif';
-            ctx.fillText(POWERS[en.power].icon,left-22,en.y-44);
-        }
+        drawPlaque(en.x,en.y-38,en.word,en.typed,{border:en.power?POWERS[en.power].color:'#6b5a3a',icon:en.power?POWERS[en.power].icon:null,active:en===target,shake:en.shake});
     }
 }
 function drawEffects(){
