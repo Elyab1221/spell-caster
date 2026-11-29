@@ -1,11 +1,13 @@
 const FRUIT_WORDS=['pitaya','pitahaya','dragon','scales','nectar','ember','wyvern','hoard'];
 function pickFruitWord(){
-    const used=enemies.map(e=>e.word[0]).concat(fruits.map(f=>f.word[0]));
+    let used=enemies.map(e=>e.word[0]).concat(fruits.map(f=>f.word[0]));
+    if(boss && !boss.dying && boss.word) used.push(boss.word[0]);
     const free=FRUIT_WORDS.filter(W=>!used.includes(W[0]));
     if(!free.length) return null;
     return free[Math.floor(Math.random()*free.length)];
 }
 function spawnFruit(){
+    if(fruits.length>=2) return;
     const word=pickFruitWord();
     if(!word) return;
     fruits.push({
@@ -13,22 +15,34 @@ function spawnFruit(){
         y:-30,
         word:word,
         typed:0,
-        speed:50+wave*4,
+        speed:42+wave*3,
         fruit:true
     });
 }
 function collectFruit(f){
     fruits=fruits.filter(x=>x!==f);
-    if(towerHP<5) towerHP++;
-    else score+=50;
+    const gain=Math.min(MAX_MANA-mana,FRUIT_MANA_GAIN);
+    mana=Math.min(MAX_MANA,mana+FRUIT_MANA_GAIN);
+    score+=40;
+    advanceCombo();
+    snd.fruitHarvest();
+    makeLineBolt(TOWER_X+18,GROUND-198,f.x,f.y,'#ff4d9d');
+    if(towerHP<5){
+        towerHP++;
+        addPopup(f.x,f.y-36,'+1 ♥ & +'+(gain||FRUIT_MANA_GAIN)+' MANA','#7bd88f');
+    }else{
+        score+=50;
+        addPopup(f.x,f.y-24,'+'+(gain||FRUIT_MANA_GAIN)+' MANA & +90','#ff9fc9');
+    }
     burst(f.x,f.y,'#ff4d9d');
+    burst(f.x,f.y,'#faf6ed');
     burst(f.x,f.y,'#7bd88f');
 }
 function updateFruits(dt){
     fruitTimer-=dt;
-    if(fruitTimer<=0 && fruits.length===0){
-        spawnFruit();
-        fruitTimer=14+Math.random()*8;
+    if(fruitTimer<=0 && fruits.length<2){
+        if(mana<88 || fruits.length===0) spawnFruit();
+        fruitTimer=boss?5.5:Math.max(5.5,11-wave*0.4);
     }
     for(const f of fruits){
         f.y+=f.speed*dt;

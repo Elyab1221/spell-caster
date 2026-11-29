@@ -1,3 +1,4 @@
+// Canvas rendering for monsters (goblin, skeleton, bat, slime), effects, and frame composition
 const MONSTER_PALETTES={
     normal:{body:'#5c8d4c',belly:'#82b86b',horn:'#e6d3a7',eye:'#ffcf5c'},
     fire:{body:'#b83a24',belly:'#e06538',horn:'#ffae42',eye:'#fff27a'},
@@ -14,10 +15,108 @@ function drawMonster(en){
     ctx.save();
     ctx.fillStyle='rgba(10,8,20,0.38)';
     ctx.beginPath();
-    ctx.ellipse(cx,GROUND+2,18,5,0,0,Math.PI*2);
+    ctx.ellipse(cx,GROUND+2,en.type==='slime'?20:18,5,0,0,Math.PI*2);
     ctx.fill();
     ctx.strokeStyle='#1d1528';
     ctx.lineWidth=2;
+    if(en.type==='bat'){
+        const flap=en.frozen>0?0:Math.sin(Date.now()/70+en.phase)*13;
+        ctx.fillStyle=en.power?pal.body:'#3a2d4d';
+        ctx.beginPath();
+        ctx.moveTo(cx,cy-4);
+        ctx.lineTo(cx-24,cy-12+flap);
+        ctx.lineTo(cx-15,cy+8);
+        ctx.lineTo(cx,cy+4);
+        ctx.lineTo(cx+15,cy+8);
+        ctx.lineTo(cx+24,cy-12+flap);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx,cy-2,9,0,Math.PI*2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx-6,cy-8);
+        ctx.lineTo(cx-9,cy-17);
+        ctx.lineTo(cx-2,cy-10);
+        ctx.moveTo(cx+6,cy-8);
+        ctx.lineTo(cx+9,cy-17);
+        ctx.lineTo(cx+2,cy-10);
+        ctx.fill();
+        ctx.stroke();
+        for(const ex of [cx-4,cx+3]){
+            ctx.fillStyle=pal.eye;
+            ctx.beginPath();
+            ctx.arc(ex,cy-3,2.5,0,Math.PI*2);
+            ctx.fill();
+        }
+        ctx.restore();
+        return;
+    }
+    if(en.type==='slime'){
+        const squash=en.frozen>0?0:Math.sin(Date.now()/140+en.phase)*2.5;
+        ctx.fillStyle=en.power?pal.belly:'#6bc48d';
+        ctx.beginPath();
+        ctx.moveTo(cx-19-squash,cy+17);
+        ctx.quadraticCurveTo(cx-20,cy-14+squash,cx,cy-15+squash);
+        ctx.quadraticCurveTo(cx+20,cy-14+squash,cx+19+squash,cy+17);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle=pal.body;
+        ctx.beginPath();
+        ctx.arc(cx-2,cy+4,6.5,0,Math.PI*2);
+        ctx.fill();
+        ctx.stroke();
+        for(const ex of [cx-9,cx-1]){
+            ctx.fillStyle='#1d1528';
+            ctx.beginPath();
+            ctx.arc(ex,cy-2,2.5,0,Math.PI*2);
+            ctx.fill();
+        }
+        ctx.fillStyle='rgba(255,255,255,0.45)';
+        ctx.beginPath();
+        ctx.ellipse(cx+6,cy-6,4,2.5,-0.5,0,Math.PI*2);
+        ctx.fill();
+        ctx.restore();
+        return;
+    }
+    if(en.type==='skeleton'){
+        ctx.fillStyle='#ede6d6';
+        ctx.beginPath();
+        ctx.moveTo(cx-5,cy+6);
+        ctx.lineTo(cx-7-stride,cy+18);
+        ctx.moveTo(cx+5,cy+6);
+        ctx.lineTo(cx+7+stride,cy+18);
+        ctx.stroke();
+        ctx.fillRect(cx-7,cy-7,14,15);
+        ctx.strokeRect(cx-7,cy-7,14,15);
+        ctx.beginPath();
+        ctx.moveTo(cx-7,cy-2);
+        ctx.lineTo(cx+7,cy-2);
+        ctx.moveTo(cx-7,cy+3);
+        ctx.lineTo(cx+7,cy+3);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx,cy-15,9,0,Math.PI*2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle='#1d1528';
+        for(const ex of [cx-5,cx+1]){
+            ctx.beginPath();
+            ctx.arc(ex,cy-16,2.3,0,Math.PI*2);
+            ctx.fill();
+        }
+        ctx.strokeStyle=en.power?pal.eye:(en.warded?'#ffcf5c':'#b8b5c4');
+        ctx.lineWidth=3;
+        ctx.beginPath();
+        ctx.moveTo(cx-10,cy+1);
+        ctx.lineTo(cx-23,cy-10+stride*0.3);
+        ctx.stroke();
+        ctx.restore();
+        return;
+    }
     ctx.fillStyle=pal.body;
     ctx.beginPath();
     ctx.ellipse(cx-6-stride,cy+15,6,4,0,0,Math.PI*2);
@@ -90,7 +189,21 @@ function drawMonster(en){
     ctx.stroke();
     ctx.restore();
 }
+function drawIdleReticle(x,y){
+    ctx.save();
+    ctx.strokeStyle='rgba(255,207,92,0.5)';
+    ctx.lineWidth=1.5;
+    ctx.setLineDash([5,4]);
+    ctx.beginPath();
+    ctx.arc(x,y-8,28+Math.sin(Date.now()/180)*3,0,Math.PI*2);
+    ctx.stroke();
+    ctx.restore();
+}
 function drawEnemies(){
+    if(state==='playing' && !target && enemies.length>0){
+        const closest=enemies.filter(en=>!en.doomed).sort((a,b)=>a.x-b.x)[0];
+        if(closest) drawIdleReticle(closest.x,closest.y);
+    }
     const order=[...enemies].sort((a,b)=>(a===target)-(b===target));
     for(const en of order){
         if(en===target){
@@ -124,6 +237,16 @@ function drawEnemies(){
             ctx.arc(en.x,en.y-12,40,0,Math.PI*2);
             ctx.stroke();
         }
+        if(en.warded){
+            ctx.save();
+            ctx.strokeStyle='#ffcf5c';
+            ctx.lineWidth=2;
+            ctx.setLineDash([4,4]);
+            ctx.beginPath();
+            ctx.arc(en.x,en.y-4,26,0,Math.PI*2);
+            ctx.stroke();
+            ctx.restore();
+        }
         drawMonster(en);
         if(en.frozen>0){
             ctx.save();
@@ -149,10 +272,17 @@ function drawEnemies(){
             ctx.stroke();
             ctx.restore();
         }
-        drawPlaque(en.x,en.y-38,en.word,en.typed,{border:en.power?POWERS[en.power].color:'#6b5a3a',icon:en.power?POWERS[en.power].icon:null,active:en===target,shake:en.shake});
+        drawPlaque(en.x,en.y-38,en.word,en.typed,{
+            border:en.power?POWERS[en.power].color:(en.warded?'#b45309':'#6b5a3a'),
+            icon:en.power?POWERS[en.power].icon:null,
+            active:en===target,
+            shake:en.shake,
+            warded:en.warded
+        });
     }
 }
 function drawEffects(){
+    drawRings();
     for(const b of blasts){
         const t=1-b.life/0.5;
         const r=140*t;
@@ -171,7 +301,9 @@ function drawEffects(){
         ctx.stroke();
     }
     for(const fb of fireballs){
-        const a=Math.atan2((fb.enemy.y-30)-fb.y,fb.enemy.x-fb.x);
+        const ty=fb.isBoss?fb.enemy.y:fb.enemy.y-20;
+        const tx=fb.isBoss?fb.enemy.x-30:fb.enemy.x;
+        const a=Math.atan2(ty-fb.y,tx-fb.x);
         const flicker=Math.sin(Date.now()/30+fb.x)*3;
         const glow=ctx.createRadialGradient(fb.x,fb.y,2,fb.x,fb.y,22);
         glow.addColorStop(0,'rgba(255,230,150,0.9)');
@@ -220,7 +352,7 @@ function drawEffects(){
         ctx.strokeStyle='rgba(255,242,122,0.4)';
         ctx.lineWidth=11;
         ctx.stroke();
-        ctx.strokeStyle='#fff27a';
+        ctx.strokeStyle=b.color||'#fff27a';
         ctx.lineWidth=4.5;
         ctx.stroke();
         ctx.strokeStyle='#ffffff';
@@ -238,11 +370,25 @@ function drawHUD(){
     }
 }
 function draw(){
+    ctx.save();
+    if(shake>0.2){
+        ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);
+    }
     drawBackground();
     drawTower();
     drawEnemies();
+    drawBoss();
     drawFruits();
     drawEffects();
+    drawPopups();
     drawHUD();
+    drawBossScroll();
+    const minCost=boss?BOSS_MANA_COST:MANA_COST;
+    if(state==='playing' && mana<minCost){
+        drawAlertBanner('LOW MANA — TYPE DRAGON FRUIT','#d6246e',TOWER_X+150,36);
+    }else if(state==='playing' && megaReady){
+        drawAlertBanner('MEGA BLAST READY','#b45309',TOWER_X+96,36);
+    }
     drawBanner();
+    ctx.restore();
 }

@@ -86,17 +86,30 @@ function drawWizard(x,y){
     ctx.moveTo(x+18,y);
     ctx.lineTo(x+18,y-48);
     ctx.stroke();
-    const pulse=1+Math.sin(Date.now()/250)*0.2;
+    const pulse=1+Math.sin(Date.now()/250)*0.2+staffPulse*1.2;
+    const orbColor=megaReady?'#fff27a':(target && target.fruit)?'#ff4d9d':(staffPower && POWERS[staffPower])?POWERS[staffPower].color:'#ffe29a';
     const orb=ctx.createRadialGradient(x+18,y-52,2,x+18,y-52,16*pulse);
-    orb.addColorStop(0,'rgba(255,225,130,0.9)');
+    orb.addColorStop(0,'rgba(255,245,200,0.95)');
+    orb.addColorStop(0.55,orbColor);
     orb.addColorStop(1,'rgba(255,207,92,0)');
     ctx.fillStyle=orb;
     ctx.beginPath();
     ctx.arc(x+18,y-52,16*pulse,0,Math.PI*2);
     ctx.fill();
-    ctx.fillStyle='#ffe29a';
+    if(megaReady){
+        const rPulse=10+Math.sin(Date.now()/125)*3.5;
+        ctx.strokeStyle='#fff27a';
+        ctx.lineWidth=2;
+        ctx.beginPath();
+        ctx.arc(x+18,y-52,rPulse,0,Math.PI*2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x+18,y-52,rPulse+6,0,Math.PI*2);
+        ctx.stroke();
+    }
+    ctx.fillStyle=orbColor;
     ctx.beginPath();
-    ctx.arc(x+18,y-52,5,0,Math.PI*2);
+    ctx.arc(x+18,y-52,5+staffPulse*6,0,Math.PI*2);
     ctx.fill();
 }
 function drawTower(){

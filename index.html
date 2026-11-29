@@ -14,19 +14,73 @@
                 <span class="stat">Score <b id="hudScore">0</b></span>
                 <span class="stat">Wave <b id="hudWave">1</b></span>
                 <span class="stat">Tower <b id="hudHP">♥♥♥♥♥</b></span>
+                <div id="hudManaWrap" class="stat meter-wrap">
+                    <span>Mana</span>
+                    <div class="meter-track"><div id="hudManaFill" class="meter-fill"></div></div>
+                    <b id="hudMana">100</b>
+                </div>
+                <div id="hudComboBox" class="stat combo-box" title="5 clean spells charge Mega Blast">
+                    <span>Combo <b id="hudCombo">0</b></span>
+                    <div id="hudPips" class="pips">
+                        <span class="pip"></span>
+                        <span class="pip"></span>
+                        <span class="pip"></span>
+                        <span class="pip"></span>
+                        <span class="pip"></span>
+                    </div>
+                </div>
                 <span class="stat">Best <b id="hudBest">0</b></span>
-            <button id="pauseBtn" class="pausebtn hidden">pause</button>
+                <div class="hud-actions">
+                    <button id="kbBtn" class="pausebtn kb-btn">Keys</button>
+                    <button id="muteBtn" class="pausebtn">SFX: On</button>
+                    <button id="pauseBtn" class="pausebtn hidden">pause</button>
+                </div>
             </div>
             <canvas id="game" width="900" height="500"></canvas>
+            <input id="kbProxy" class="kb-proxy" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Mobile keyboard input">
             <section id="start" class="overlay">
                 <h1>Spell Caster</h1>
-                <p>Monsters are marching on your tower<br>Type the word above each monster to blast it.<br> Esc pauses.<br>Backspace dropsyour target.</p>
-                <button id="startBtn">Begin</button>
+                <p>Type the Latin words above monsters to blast them.<br>Catch falling dragon fruit for Mana &amp; HP. 5 clean casts charge Mega Blast!</p>
+                <div class="legend">
+                    <span>🔥 Fire: Splash blast</span>
+                    <span>❄️ Ice: Freezes foes</span>
+                    <span>⚡ Lightning: Chain zap</span>
+                    <span>🐉 Wave 5+: Dragon Boss</span>
+                </div>
+                <p class="hint">Esc pauses · Backspace drops target</p>
+                <div class="btn-row">
+                    <button id="startBtn">Begin</button>
+                    <button id="bossPreviewBtn" class="secondary">Preview Wave 5 Boss</button>
+                </div>
             </section>
             <section id="over" class="overlay hidden">
                 <h1>The Tower Has Fallen</h1>
-                <p id="result"></p>
-                <button id="againBtn">Try Again</button>
+                <div class="stats-grid">
+                    <div class="summary-cell span-2">
+                        <div class="summary-lbl">Final Score <span id="overRecord" class="record hidden">NEW RECORD</span></div>
+                        <div id="overScore" class="summary-val">0</div>
+                    </div>
+                    <div class="summary-cell">
+                        <div class="summary-lbl">Wave</div>
+                        <div id="overWave" class="summary-val">1</div>
+                    </div>
+                    <div class="summary-cell">
+                        <div class="summary-lbl">Best</div>
+                        <div id="overBest" class="summary-val">0</div>
+                    </div>
+                    <div class="summary-cell">
+                        <div class="summary-lbl">Words Cast</div>
+                        <div id="overWords" class="summary-val">0</div>
+                    </div>
+                    <div class="summary-cell">
+                        <div class="summary-lbl">Accuracy</div>
+                        <div id="overAcc" class="summary-val">100%</div>
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button id="againBtn">Try Again</button>
+                    <button id="againBossBtn" class="secondary">Preview Wave 5 Boss</button>
+                </div>
             </section>
             <section id="pause" class="overlay hidden">
                 <h1>Paused</h1>
@@ -35,9 +89,11 @@
             </section>
         </main>
         <script src="js/config.js"></script>
+        <script src="js/sound.js"></script>
         <script src="js/fruit.js"></script>
         <script src="js/ui.js"></script>
         <script src="js/scenery.js"></script>
+        <script src="js/boss.js"></script>
         <script src="js/game.js"></script>
         <script src="js/draw.js"></script>
         <script src="js/main.js"></script>
