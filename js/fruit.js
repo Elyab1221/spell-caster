@@ -1,4 +1,3 @@
-const FRUIT_WORDS=['pitaya','pitahaya','dragon','scales','nectar','ember','wyvern','hoard'];
 function pickFruitWord(){
     let used=enemies.map(e=>e.word[0]).concat(fruits.map(f=>f.word[0]));
     if(boss && !boss.dying && boss.word) used.push(boss.word[0]);

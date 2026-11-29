@@ -12,20 +12,10 @@ const BOSS_MANA_COST=10;
 const FRUIT_MANA_GAIN=38;
 const MEGA_STEP=5;
 
-const Words=[
-    'ignis', 'flamma', 'umbra', 'lux', 'ventus', 'terra', 'aqua', 'fulgur',
-  'nox', 'sol', 'luna', 'ferrum', 'arcus', 'vox', 'mors', 'vita',
-  'draco', 'gladius', 'fortis', 'caelum', 'silva', 'tempus', 'ardens',
-  'tenebris', 'sanguis', 'magicus', 'lumina', 'infernus'
-];
-const HARD_WORDS=[
-    'incendium', 'conflagro', 'crystallum', 'congelare', 'tempestas',
-    'fulminare', 'tonitruum', 'pyromantia', 'obscuritas', 'glacialis'
-];
 const POWERS={
-        fire:{icon:'🔥', color:'#ff7a2f',words:['jong','roku','zuko','vulcanus']},
-    ice:{icon: '❄️',color:'#7fd6ff',words:['katara','gelu','frigus','glacius']},
-    lightning:{icon:'⚡',color:'#fff27a',words:['aang','ozai','mako','azula','tonitrus']}
+        fire:{icon:'🔥', color:'#ff7a2f',words:[]},
+    ice:{icon: '❄️',color:'#7fd6ff',words:[]},
+    lightning:{icon:'⚡',color:'#fff27a',words:[]}
 }
 let state='start';
 let enemies,fireballs,particles,bolts,blasts,fruits,popups,rings;

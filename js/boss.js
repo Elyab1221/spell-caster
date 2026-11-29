@@ -1,15 +1,9 @@
-// Wave 5+ Dragon Boss encounters, multi-word incantation scroll, and dragon breath attack
-const BOSS_PRESETS=[
-    {power:'fire',title:'PYROX THE CRIMSON WYRM',phrase:'ignis draconis cadat in cinis'},
-    {power:'ice',title:'BOREALIS THE FROST DRAKE',phrase:'glacies aeterna frangit alam'},
-    {power:'lightning',title:'FULGURAX THE STORM SOVEREIGN',phrase:'fulgur caeli vincit bestiam'},
-    {power:'fire',title:'INFERNUS THE ELDER WYRM',phrase:'flamma magna delet umbram'}
-];
+// Wave 5+ Dragon Boss encounters, multi-word scroll, and dragon breath attack
 function spawnBoss(waveNum){
     const idx=Math.floor(waveNum/5-1)%BOSS_PRESETS.length;
     const preset=BOSS_PRESETS[idx];
     const phraseWords=preset.phrase.split(' ');
-    if(waveNum>=10) phraseWords.push('tempestas');
+    if(waveNum>=10) phraseWords.push('victory');
     boss={
         isBoss:true,
         title:preset.title,
