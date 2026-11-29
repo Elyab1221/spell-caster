@@ -4,6 +4,7 @@ function resetGame(){
     particles=[];
     bolts=[];
     blasts=[];
+    fruits=[];
     target=null;
     towerHP=5;
     score=0;
@@ -11,11 +12,12 @@ function resetGame(){
     kills=0;
     spawnTimer=1;
     flash=0;
+    fruitTimer=12;
 }
 function pickWord(source){
     const base=source||Words;
     const maxLen=4+wave;
-    const usedLetters=enemies.map(e=>e.word[0]);
+    const usedLetters=enemies.map(e=>e.word[0]).concat(fruits.map(f=>f.word[0]));
     const pool=base.filter(w=>w.length<=maxLen);
     const list=pool.length?pool:base;
     const fresh=list.filter(w=>!usedLetters.includes(w[0]));
@@ -49,6 +51,7 @@ document.addEventListener('keydown',(e)=>{
     const key=e.key.toLowerCase();
     if(!target){
         const candidates=enemies.filter(en=>!en.doomed && en.word[0]===key)
+        .concat(fruits.filter(f=>f.word[0]===key))
         .sort((a,b)=>a.x-b.x);
         if(candidates.length){
             target=candidates[0];
@@ -66,10 +69,12 @@ document.addEventListener('keydown',(e)=>{
 });
 function resetTyping(){
     enemies.forEach(en=>{if(!en.doomed) en.typed=0;});
+    fruits.forEach(f=>{f.typed=0});
 }
 function checkComplete(){
     if(target && target.typed>=target.word.length){
-        castSpell(target);
+        if(target.fruit) collectFruit(target);
+        else castSpell(target);
         target=null;
     }
 }
@@ -186,6 +191,7 @@ function update(dt){
     bolts=bolts.filter(b=>b.life>0);
     for(const b of blasts) b.life-=dt;
     blasts=blasts.filter(b=>b.life>0);
+    updateFruits(dt);
     if(flash>0) flash-=dt;
     if(towerHP<=0) endGame();
 }

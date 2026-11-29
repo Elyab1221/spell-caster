@@ -145,6 +145,7 @@ function draw(){
     drawBackground();
     drawTower();
     drawEnemies();
+    drawFruits();
     drawEffects();
     drawHUD();
 }

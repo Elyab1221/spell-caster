@@ -17,9 +17,9 @@ const POWERS={
     lightning:{icon:'⚡',color:'#fff27a',words:['aang','ozai','mako','azula','tonitrus']}
 }
 let state='start';
-let enemies,fireballs,particles,bolts,blasts;
+let enemies,fireballs,particles,bolts,blasts,fruits;
 let target;
-let towerHP,score,wave,kills,spawnTimer,flash,lastTime;
+let towerHP,score,wave,kills,spawnTimer,flash,lastTime,fruitTimer;
 let best=0;
 try{
     best=Number(localStorage.getItem('spellcaster-best'))||0;
