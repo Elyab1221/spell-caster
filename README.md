@@ -4,9 +4,9 @@
 
 Spell Caster is a fantasy typing game where you defend a wizard's tower by typing the words above incoming monsters to blast them with magic. Fire, ice, and lightning monsters trigger special effects when they fall, falling dragon fruit restores your mana and health, and a dragon boss arrives from wave 5.
 
-![Spell Caster gameplay: a lightning monster, bats, and a falling dragon fruit](screenshots/gameplay-1.png)
+![Spell Caster gameplay: a lightning monster, bats, and a falling dragon fruit](gameplay-1.png)
 
-![Spell Caster gameplay: wave 2 with an ice monster and dragon fruit](screenshots/gameplay-2.png)
+![Spell Caster gameplay: wave 2 with an ice monster and dragon fruit](gameplay-2.png)
 
 ---
 
@@ -207,7 +207,8 @@ spell-caster/
 ├── index.html        The page: top bar, canvas, and the start, pause, and game over screens
 ├── style.css         All the styling: parchment top bar, overlays, buttons, on-screen keyboard
 ├── README.md         This file
-├── screenshots/      The images used in this README
+├── gameplay-1.png    Gameplay screenshot (wave 1)
+├── gameplay-2.png    Gameplay screenshot (wave 2)
 └── js/
     ├── config.js     Canvas setup, game constants (mana costs, Mega Blast step), and shared variables
     ├── words.js      The word banks: normal, hard (warded), element, fruit, and boss phrases
