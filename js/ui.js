@@ -17,7 +17,7 @@ function setText(el,v){
 function syncHud(){
     setText(hudELs.score,score);
     setText(hudELs.wave,wave);
-    setText(hudELs.hp,'♥'.repeat(Math.max(towerHP,0)));
+    setText(hudELs.hp,'\u2665'.repeat(Math.max(towerHP,0)));
     setText(hudELs.best,Math.max(best,score));
     setText(hudELs.combo,combo);
     if(hudELs.comboBox) hudELs.comboBox.classList.toggle('mega-ready',megaReady);

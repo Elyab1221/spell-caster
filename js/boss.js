@@ -89,7 +89,7 @@ function damageBoss(b){
         score+=bonus;
         if(towerHP<5){
             towerHP++;
-            addPopup(TOWER_X,GROUND-210,'+1 ♥','#7bd88f');
+            addPopup(TOWER_X,GROUND-210,'+1 \u2665','#7bd88f');
         }
         mana=Math.min(MAX_MANA,mana+25);
         addPopup(b.x,b.y-35,'BOSS SLAIN +'+bonus,'#7bd88f');

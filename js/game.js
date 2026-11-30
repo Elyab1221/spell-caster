@@ -326,7 +326,7 @@ function damageTower(dmg){
     megaCharge=0;
     megaReady=false;
     snd.towerHit();
-    addPopup(TOWER_X+12,GROUND-140,'-'+(dmg||1)+' ♥','#ff5555');
+    addPopup(TOWER_X+12,GROUND-140,'-'+(dmg||1)+' \u2665','#ff5555');
 }
 function update(dt){
     if(!boss){

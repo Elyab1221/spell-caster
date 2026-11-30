@@ -28,7 +28,7 @@ function collectFruit(f){
     makeLineBolt(TOWER_X+18,GROUND-198,f.x,f.y,'#ff4d9d');
     if(towerHP<5){
         towerHP++;
-        addPopup(f.x,f.y-36,'+1 ♥ & +'+(gain||FRUIT_MANA_GAIN)+' MANA','#7bd88f');
+        addPopup(f.x,f.y-36,'+1 \u2665 & +'+(gain||FRUIT_MANA_GAIN)+' MANA','#7bd88f');
     }else{
         score+=50;
         addPopup(f.x,f.y-24,'+'+(gain||FRUIT_MANA_GAIN)+' MANA & +90','#ff9fc9');

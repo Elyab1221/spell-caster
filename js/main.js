@@ -71,7 +71,7 @@ function buildMobileKeyboard(){
             const btn=document.createElement('button');
             btn.type='button';
             btn.className='kb-key'+(k==='backspace'?' kb-back':'');
-            btn.textContent=k==='backspace'?'⌫':k;
+            btn.textContent=k==='backspace'?'\u232B':k;
             btn.addEventListener('pointerdown',(e)=>{
                 e.preventDefault();
                 snd.boot();

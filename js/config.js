@@ -13,9 +13,9 @@ const FRUIT_MANA_GAIN=38;
 const MEGA_STEP=5;
 
 const POWERS={
-        fire:{icon:'🔥', color:'#ff7a2f',words:[]},
-    ice:{icon: '❄️',color:'#7fd6ff',words:[]},
-    lightning:{icon:'⚡',color:'#fff27a',words:[]}
+        fire:{icon:'\u{1F525}', color:'#ff7a2f',words:[]},
+    ice:{icon: '\u2744\uFE0F',color:'#7fd6ff',words:[]},
+    lightning:{icon:'\u26A1',color:'#fff27a',words:[]}
 }
 let state='start';
 let enemies,fireballs,particles,bolts,blasts,fruits,popups,rings;

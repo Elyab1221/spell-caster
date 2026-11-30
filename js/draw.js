@@ -385,7 +385,7 @@ function draw(){
     drawBossScroll();
     const minCost=boss?BOSS_MANA_COST:MANA_COST;
     if(state==='playing' && mana<minCost){
-        drawAlertBanner('LOW MANA — TYPE DRAGON FRUIT','#d6246e',TOWER_X+150,36);
+        drawAlertBanner('LOW MANA \u2014 TYPE DRAGON FRUIT','#d6246e',TOWER_X+150,36);
     }else if(state==='playing' && megaReady){
         drawAlertBanner('MEGA BLAST READY','#b45309',TOWER_X+96,36);
     }
