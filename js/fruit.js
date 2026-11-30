@@ -54,56 +54,145 @@ function updateFruits(dt){
 }
 function drawFruits(){
     for(const f of fruits){
-        const fy=f.y+Math.sin(Date.now()/220+f.x)*2;
-        if(f===target){
-            const glow=ctx.createRadialGradient(f.x,fy,6,f.x,fy,52);
-            glow.addColorStop(0,'rgba(255,207,92,0.75)');
-            glow.addColorStop(1,'rgba(255,207,92,0)');
-            ctx.fillStyle=glow;
-            ctx.beginPath();
-            ctx.arc(f.x,fy,52,0,Math.PI*2);
-            ctx.fill();
-        }
-        ctx.save();
-        ctx.strokeStyle='#2c1824';
-        ctx.lineWidth=2;
-        ctx.fillStyle='#5eb868';
+        const fy=f.y+Math.sin(Date.now()/220+f.x)*2.5;
+        const flap=Math.sin(Date.now()/160+f.x)*4.5;
+        const aura=ctx.createRadialGradient(f.x,fy,6,f.x,fy,f===target?56:38);
+        aura.addColorStop(0,f===target?'rgba(255,207,92,0.8)':'rgba(170,210,245,0.34)');
+        aura.addColorStop(0.6,f===target?'rgba(255,207,92,0.3)':'rgba(215,175,240,0.18)');
+        aura.addColorStop(1,'rgba(255,207,92,0)');
+        ctx.fillStyle=aura;
         ctx.beginPath();
-        ctx.moveTo(f.x-5,fy-20);
-        ctx.quadraticCurveTo(f.x-10,fy-32,f.x-2,fy-29);
-        ctx.quadraticCurveTo(f.x,fy-36,f.x+4,fy-28);
-        ctx.quadraticCurveTo(f.x+11,fy-31,f.x+5,fy-20);
+        ctx.arc(f.x,fy,f===target?56:38,0,Math.PI*2);
+        ctx.fill();
+        ctx.save();
+        ctx.translate(f.x,fy);
+        ctx.strokeStyle='#2c1824';
+        ctx.lineWidth=1.8;
+        ctx.lineJoin='round';
+        ctx.fillStyle='#8c1747';
+        ctx.beginPath();
+        ctx.moveTo(-4,-5);
+        ctx.lineTo(-16,-28+flap);
+        ctx.lineTo(-4,-20+flap*0.6);
+        ctx.lineTo(2,-10);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle='#4ea65a';
-        for(const side of [-1,1]){
-            for(let i=-1;i<=1;i++){
-                ctx.beginPath();
-                ctx.moveTo(f.x+side*15,fy+i*10);
-                ctx.quadraticCurveTo(f.x+side*29,fy+i*10-8,f.x+side*25,fy+i*10-2);
-                ctx.quadraticCurveTo(f.x+side*22,fy+i*10+6,f.x+side*15,fy+i*10+6);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-            }
-        }
-        ctx.fillStyle='#d6246e';
+        ctx.fillStyle='#789b2b';
         ctx.beginPath();
-        ctx.ellipse(f.x,fy,18,23,0,0,Math.PI*2);
+        ctx.moveTo(-16,-28+flap);
+        ctx.lineTo(-19,-32+flap);
+        ctx.lineTo(-10,-24+flap*0.8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle='#c42260';
+        ctx.beginPath();
+        ctx.moveTo(2,-3);
+        ctx.lineTo(24,-29+flap);
+        ctx.lineTo(20,-18+flap*0.7);
+        ctx.lineTo(26,-15+flap*0.5);
+        ctx.lineTo(18,-7);
+        ctx.lineTo(13,2);
+        ctx.closePath();
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle='rgba(255,205,230,0.4)';
-        ctx.beginPath();
-        ctx.ellipse(f.x-6,fy-7,5,10,-0.3,0,Math.PI*2);
-        ctx.fill();
-        ctx.fillStyle='#8c1244';
-        for(const [sx,sy] of [[-4,4],[6,-3],[2,9],[-7,-5],[8,6]]){
+        ctx.fillStyle='#96b532';
+        for(const [tx,ty,bx,by] of [[24,-29+flap,19,-22+flap*0.8],[26,-15+flap*0.5,20,-15+flap*0.6]]){
             ctx.beginPath();
-            ctx.arc(f.x+sx,fy+sy,1.4,0,Math.PI*2);
+            ctx.moveTo(tx+4,ty-3);
+            ctx.lineTo(bx,by-4);
+            ctx.lineTo(bx+2,by+2);
+            ctx.closePath();
             ctx.fill();
         }
+        ctx.fillStyle='#f7eff3';
+        ctx.beginPath();
+        ctx.moveTo(4,-4);
+        ctx.lineTo(20,-22+flap*0.85);
+        ctx.lineTo(16,-8);
+        ctx.lineTo(11,0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle='#1f161c';
+        for(const [sx,sy] of [[10,-7],[14,-11],[17,-16+flap*0.5],[12,-3],[15,-7]]){
+            ctx.beginPath();
+            ctx.arc(sx,sy,1.15,0,Math.PI*2);
+            ctx.fill();
+        }
+        ctx.fillStyle='#a11b4f';
+        ctx.beginPath();
+        ctx.moveTo(10,6);
+        ctx.quadraticCurveTo(25,8,23,19);
+        ctx.quadraticCurveTo(18,28,4,25);
+        ctx.quadraticCurveTo(12,21,15,15);
+        ctx.quadraticCurveTo(16,10,8,9);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle='#789b2b';
+        for(const [tx,ty] of [[22,13],[22,20],[13,26]]){
+            ctx.beginPath();
+            ctx.moveTo(tx,ty);
+            ctx.lineTo(tx+6,ty+2);
+            ctx.lineTo(tx-2,ty+5);
+            ctx.closePath();
+            ctx.fill();
+        }
+        ctx.fillStyle='#c82462';
+        ctx.beginPath();
+        ctx.ellipse(2,5,13,10,-0.25,0,Math.PI*2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle='#911847';
+        ctx.beginPath();
+        ctx.ellipse(4,8,8,5.5,-0.2,0,Math.PI);
+        ctx.fill();
+        ctx.fillStyle='#96b532';
+        ctx.beginPath();
+        ctx.moveTo(-4,-3);
+        ctx.lineTo(0,-9);
+        ctx.lineTo(3,-3);
+        ctx.lineTo(8,-8);
+        ctx.lineTo(9,-1);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle='#d63370';
+        ctx.beginPath();
+        ctx.ellipse(-11,9,9,6.5,0.3,0,Math.PI*2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle='#f7eff3';
+        ctx.beginPath();
+        ctx.ellipse(-6,2,3,5.5,-0.3,0,Math.PI*2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle='#1f161c';
+        for(const [dx,dy] of [[-6,1],[-5,4]]){
+            ctx.beginPath();
+            ctx.arc(dx,dy,0.9,0,Math.PI*2);
+            ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(-11,8,2,0,Math.PI*2);
+        ctx.fill();
+        ctx.fillStyle='#fff';
+        ctx.beginPath();
+        ctx.arc(-11.6,7.4,0.7,0,Math.PI*2);
+        ctx.fill();
+        ctx.fillStyle='#701034';
+        for(const [nx,ny,nr] of [[-17,11,1.1],[-14,12.5,1]]){
+            ctx.beginPath();
+            ctx.arc(nx,ny,nr,0,Math.PI*2);
+            ctx.fill();
+        }
+        ctx.fillStyle='#b22058';
+        for(const [lx,ly] of [[-12,16],[-3,15]]){
+            ctx.beginPath();
+            ctx.ellipse(lx,ly,3.5,2.2,0.2,0,Math.PI*2);
+            ctx.fill();
+            ctx.stroke();
+        }
         ctx.restore();
-        drawPlaque(f.x,fy-32,f.word,f.typed,{border:'#d6246e',icon:null,active:f===target,shake:f.shake});
+        drawPlaque(f.x,fy-38,f.word,f.typed,{border:'#d6246e',icon:null,active:f===target,shake:f.shake});
     }
 }

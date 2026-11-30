@@ -37,7 +37,7 @@
                 </div>
             </div>
             <canvas id="game" width="900" height="500"></canvas>
-            <input id="kbProxy" class="kb-proxy" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Mobile keyboard input">
+            <div id="mobileKb" class="mobile-kb hidden" aria-label="On-screen keyboard"></div>
             <section id="start" class="overlay">
                 <h1>Spell Caster</h1>
                 <p>Type the words above monsters to blast them.<br>Catch falling dragon fruit for Mana &amp; HP. 5 clean casts charge Mega Blast!</p>
@@ -47,7 +47,7 @@
                     <span>⚡ Lightning: Chain zap</span>
                     <span>🐉 Wave 5+: Dragon Boss</span>
                 </div>
-                <p class="hint">Esc pauses · Backspace drops target</p>
+                <p class="hint">Esc pauses · Backspace (or ⌫) drops target</p>
                 <div class="btn-row">
                     <button id="startBtn">Begin</button>
                     <button id="bossPreviewBtn" class="secondary">Preview Wave 5 Boss</button>

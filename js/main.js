@@ -56,14 +56,53 @@ document.getElementById('muteBtn').addEventListener('click',(e)=>{
     snd.muted=!snd.muted;
     e.currentTarget.textContent=snd.muted?'SFX: Off':'SFX: On';
 });
-const kbProxy=document.getElementById('kbProxy');
-document.getElementById('kbBtn').addEventListener('click',()=>{kbProxy.focus();});
-kbProxy.addEventListener('input',()=>{
-    const val=kbProxy.value;
-    kbProxy.value='';
-    for(const ch of val.toLowerCase()){
-        if(/^[a-z]$/.test(ch)) handleChar(ch);
+const mobileKb=document.getElementById('mobileKb');
+const kbBtn=document.getElementById('kbBtn');
+function buildMobileKeyboard(){
+    const rows=[
+        'qwertyuiop'.split(''),
+        'asdfghjkl'.split(''),
+        [...'zxcvbnm'.split(''),'backspace']
+    ];
+    for(const row of rows){
+        const div=document.createElement('div');
+        div.className='kb-row';
+        for(const k of row){
+            const btn=document.createElement('button');
+            btn.type='button';
+            btn.className='kb-key'+(k==='backspace'?' kb-back':'');
+            btn.textContent=k==='backspace'?'⌫':k;
+            btn.addEventListener('pointerdown',(e)=>{
+                e.preventDefault();
+                snd.boot();
+                btn.classList.add('pressed');
+                setTimeout(()=>btn.classList.remove('pressed'),90);
+                if(state!=='playing') return;
+                if(k==='backspace'){
+                    target=null;
+                    resetTyping();
+                    snd.dryClick();
+                }else{
+                    handleChar(k);
+                }
+            });
+            div.appendChild(btn);
+        }
+        mobileKb.appendChild(div);
     }
+}
+function syncKbButton(){
+    const shown=!mobileKb.classList.contains('hidden');
+    kbBtn.textContent=shown?'Keys: On':'Keys';
+}
+buildMobileKeyboard();
+const isTouchDevice=(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth<=860;
+if(isTouchDevice) mobileKb.classList.remove('hidden');
+syncKbButton();
+kbBtn.addEventListener('click',(e)=>{
+    e.currentTarget.blur();
+    mobileKb.classList.toggle('hidden');
+    syncKbButton();
 });
 document.addEventListener('visibilitychange',()=>{
     if(document.hidden && state==='playing') togglePause();
